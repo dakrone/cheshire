@@ -243,6 +243,7 @@ Cheshire encoding supports:
 - any java.util.Set
 - any java.util.Map
 - any java.util.List
+- Java arrays (byte arrays are encoded as base64 binary)
 
 ### Custom class encoding while still being fast
 

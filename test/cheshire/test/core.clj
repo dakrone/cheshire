@@ -138,6 +138,25 @@
   (is (= {"set" []}
          (json/decode (json/encode {"set" (java.util.HashSet. 3)})))))
 
+(deftest test-accepts-java-arrays
+  (is (= "[1,2,3]" (json/encode (long-array [1 2 3]))))
+  (is (= "[1,2]" (json/encode (int-array [1 2]))))
+  (is (= "[1,2]" (json/encode (short-array [1 2]))))
+  (is (= "[0.5,1.5]" (json/encode (double-array [0.5 1.5]))))
+  (is (= "[0.5]" (json/encode (float-array [0.5]))))
+  (is (= "[true,false]" (json/encode (boolean-array [true false]))))
+  (is (= "[\"a\",\"b\"]" (json/encode (char-array "ab"))))
+  (is (= "[\"a\",\"b\"]" (json/encode (into-array String ["a" "b"]))))
+  (is (= "[1,\"a\",\"b\",null]" (json/encode (object-array [1 "a" :b nil]))))
+  (is (= "[[1,2],[]]" (json/encode (to-array-2d [[1 2] []]))))
+  (is (= "[]" (json/encode (long-array 0))))
+  (is (= {"a" [1 2]} (json/decode (json/encode {:a (long-array [1 2])}))))
+  (is (= {"A" [{"B" 1}]}
+         (json/decode (json/encode {:a (object-array [{:b 1}])}
+                                   {:key-fn (comp str/upper-case name)}))))
+  (is (= {"a" [1.0 2.0]}
+         (json/parse-smile (json/generate-smile {:a (double-array [1 2])})))))
+
 (deftest test-nil
   (is (nil? (json/decode nil true))))
 

@@ -147,6 +147,7 @@
    (i? List obj) (generate-array jg obj date-format ex key-fn)
    (i? Set obj) (generate-array jg obj date-format ex key-fn)
    (byte-array? obj) (.writeBinary ^JsonGenerator jg ^bytes obj)
+   (.isArray (class obj)) (generate-array jg obj date-format ex key-fn)
    (i? UUID obj) (write-string ^JsonGenerator jg (.toString ^UUID obj))
    (i? Symbol obj) (write-string ^JsonGenerator jg (.toString ^Symbol obj))
    (i? Date obj) (let [sdf (doto (SimpleDateFormat. date-format)
